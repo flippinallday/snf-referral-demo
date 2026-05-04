@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SNF Referral Intake Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="mark">+</div>
+        <div>
+          <strong>CareBridge SNF</strong>
+          <span>Referral Intake</span>
+        </div>
+      </div>
+      <nav>
+        <a class="active" href="#dashboard">Dashboard</a>
+        <a href="#new-referral">New Referral</a>
+        <a href="#beds">Bed Board</a>
+        <a href="#analytics">Analytics</a>
+      </nav>
+      <div class="sidebar-card">
+        <span>Admissions line</span>
+        <strong>(555) 014-7788</strong>
+        <small>Same-day clinical review</small>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Live demo</p>
+          <h1>Medicare Referral Command Center</h1>
+        </div>
+        <button id="addSample">+ Add Sample Referral</button>
+      </header>
+
+      <section class="metrics" id="dashboard">
+        <article><span>Open referrals</span><strong id="metricOpen">0</strong><small>Awaiting review</small></article>
+        <article><span>Medicare mix</span><strong id="metricMedicare">0%</strong><small>Traditional + Advantage</small></article>
+        <article><span>Available beds</span><strong id="metricBeds">12</strong><small>3 isolation capable</small></article>
+        <article><span>Avg response</span><strong>18m</strong><small>Goal under 30m</small></article>
+      </section>
+
+      <section class="grid">
+        <div class="panel large">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Admissions queue</p>
+              <h2>Incoming referrals</h2>
+            </div>
+            <select id="filterStatus">
+              <option value="all">All statuses</option>
+              <option value="Reviewing">Reviewing</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Declined">Declined</option>
+            </select>
+          </div>
+          <div id="referralList" class="referral-list"></div>
+        </div>
+
+        <form class="panel form-panel" id="new-referral">
+          <p class="eyebrow">Hospital portal</p>
+          <h2>Submit referral</h2>
+          <label>Patient name<input required name="patient" placeholder="Maria Santos" /></label>
+          <label>Hospital / unit<input required name="hospital" placeholder="St. Mary’s - 4 West" /></label>
+          <div class="two-col">
+            <label>Payer
+              <select name="payer">
+                <option>Medicare</option>
+                <option>Medicare Advantage</option>
+                <option>Medicaid</option>
+                <option>Private Pay</option>
+              </select>
+            </label>
+            <label>Target admit date<input name="date" type="date" /></label>
+          </div>
+          <label>Skilled need
+            <select name="need">
+              <option>Short-term rehab</option>
+              <option>Wound care</option>
+              <option>IV antibiotics</option>
+              <option>Stroke recovery</option>
+              <option>Cardiac/pulmonary</option>
+            </select>
+          </label>
+          <label>Notes<textarea name="notes" placeholder="PT/OT eval pending, family touring today..."></textarea></label>
+          <button type="submit">Submit demo referral</button>
+        </form>
+      </section>
+
+      <section class="grid bottom">
+        <div class="panel" id="beds">
+          <p class="eyebrow">Bed board</p>
+          <h2>Today’s availability</h2>
+          <div class="bed-row"><span>Medicare rehab</span><strong>7 beds</strong></div>
+          <div class="bed-row"><span>Wound care capable</span><strong>3 beds</strong></div>
+          <div class="bed-row"><span>Isolation</span><strong>3 beds</strong></div>
+          <div class="bed-row"><span>Long-term transition</span><strong>2 beds</strong></div>
+        </div>
+        <div class="panel" id="analytics">
+          <p class="eyebrow">Referral sources</p>
+          <h2>Pipeline snapshot</h2>
+          <div class="bar"><span style="width: 78%"></span><label>St. Mary’s 78%</label></div>
+          <div class="bar"><span style="width: 54%"></span><label>County General 54%</label></div>
+          <div class="bar"><span style="width: 37%"></span><label>Ortho Partners 37%</label></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
